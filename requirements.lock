@@ -1,0 +1,14 @@
+# Frozen exact RUNTIME versions verified green in CI (PostgreSQL). This is the
+# production install target: pip install -r requirements.lock
+# Regenerate after changing requirements.txt: pip install -r requirements.txt,
+# then update the pinned lines below from pip freeze (runtime packages only).
+# Dev tooling is pinned separately in requirements-dev.txt.
+Django==5.2.15
+djangorestframework==3.17.1
+django-environ==0.13.0
+django-htmx==1.27.0
+psycopg[binary]==3.2.13
+whitenoise==6.12.0
+gunicorn==23.0.0
+PyJWT==2.10.1
+cryptography==49.0.0
