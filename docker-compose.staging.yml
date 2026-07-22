@@ -1,0 +1,26 @@
+# Staging overlay — production-like settings with a separate compose project name.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.staging.yml up --build
+#
+# Set in .env.staging (or export before up):
+#   SECRET_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, TRUSTED_PROXY_IPS,
+#   INBOUND_EMAIL_WEBHOOK_SECRET, SENTRY_DSN
+
+x-staging-env: &staging-env
+  DEBUG: "False"
+  SECURE_SSL_REDIRECT: "False"
+  ALLOWED_HOSTS: "staging.example.com,localhost"
+  CSRF_TRUSTED_ORIGINS: "https://staging.example.com"
+  TRUSTED_PROXY_IPS: "127.0.0.1"
+  SENTRY_DSN: "${SENTRY_DSN:-}"
+  INBOUND_EMAIL_WEBHOOK_SECRET: "${INBOUND_EMAIL_WEBHOOK_SECRET:-}"
+
+services:
+  web:
+    environment:
+      <<: *staging-env
+  worker:
+    environment:
+      <<: *staging-env
+  scheduler:
+    environment:
+      <<: *staging-env
