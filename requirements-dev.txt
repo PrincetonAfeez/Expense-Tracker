@@ -1,0 +1,10 @@
+# Dev/test/lint/security tooling — NOT installed into the production image.
+# CI installs both: pip install -r requirements.lock -r requirements-dev.txt
+-r requirements.txt
+pytest~=9.1.0
+pytest-django~=4.12.0
+pytest-cov~=7.1.0
+hypothesis~=6.156.0
+ruff~=0.15.0
+black~=26.3.1          # 26.3.1 fixes CVE-2026-32274 (was 25.12.0)
+pip-audit~=2.10.0      # dependency CVE scanning in CI
