@@ -1,0 +1,49 @@
+# Tooling configuration. Pytest discovery lives in pytest.ini (DJANGO_SETTINGS_MODULE).
+
+[project]
+name = "expense-tracker"
+version = "0.1.0"
+description = "Unified expense platform for personal, group, and business reimbursements"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [
+    "apps/core/migrations",
+    "staticfiles",
+    "media",
+    "backups",
+]
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+extend-exclude = '''
+/(
+    apps/core/migrations
+    | staticfiles
+    | media
+    | backups
+)/
+'''
+
+[tool.coverage.run]
+source = ["apps"]
+omit = [
+    "apps/core/migrations/*",
+    "apps/*/tests/*",
+    "*/management/commands/seed_demo.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
+show_missing = true
+skip_covered = true
+fail_under = 0
