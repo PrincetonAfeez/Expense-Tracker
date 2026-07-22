@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="detail-header">
+  <div>
+    <h1>{{ context.name }}</h1>
+    <p>Ledger-fold balances in {{ context.base_currency }}</p>
+  </div>
+  <a class="button primary" href="{% url 'expense_create' %}">Add group expense</a>
+</section>
+
+<section class="grid">
+  <div>
+    <h2>Balances</h2>
+    <div class="list">
+      {% for row in balances %}
+        <div class="row"><span>{{ row.account_ref }}</span><small>{{ row.balance|floatformat:2 }} {{ context.base_currency }}</small></div>
+      {% empty %}
+        <p>No ledger entries yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <h2>Settlement Suggestions</h2>
+    <div class="list">
+      {% for item in suggestions %}
+        <form method="post" class="row">
+          {% csrf_token %}
+          <input type="hidden" name="payer_id" value="{{ item.from|cut:'user:' }}">
+          <input type="hidden" name="payee_id" value="{{ item.to|cut:'user:' }}">
+          <input type="hidden" name="amount" value="{{ item.amount }}">
+          <input type="hidden" name="currency" value="{{ item.currency }}">
+          <input type="hidden" name="idempotency_key" value="{{ item.idempotency_key }}">
+          <span>{{ item.from }} pays {{ item.to }}</span>
+          <small>{{ item.amount|floatformat:2 }} {{ item.currency }}</small>
+          <label>Clears ({{ context.base_currency }})
+            <input type="text" name="clears_base_amount" value="{{ item.amount }}" placeholder="{{ item.amount }}">
+          </label>
+          <button type="submit">Record</button>
+          <button type="submit" name="action" value="gateway_settle">Pay via gateway</button>
+        </form>
+      {% empty %}
+        <p>No settlement needed.</p>
+      {% endfor %}
+    </div>
+    <h3>Manual settlement</h3>
+    <form method="post" class="stack">
+      {% csrf_token %}
+      <label>Payer
+        <select name="payer_id" required>
+          {% for member in members %}
+            <option value="{{ member.user_id }}">{{ member.user.username }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Payee
+        <select name="payee_id" required>
+          {% for member in members %}
+            <option value="{{ member.user_id }}">{{ member.user.username }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Amount
+        <input type="text" name="amount" required>
+      </label>
+      <label>Currency
+        <input type="text" name="currency" value="{{ context.base_currency }}" maxlength="3">
+      </label>
+      <input type="hidden" name="idempotency_key" value="{{ manual_idempotency_key }}">
+      <label>Clears in {{ context.base_currency }} (optional)
+        <input type="text" name="clears_base_amount" placeholder="Defaults to converted amount">
+      </label>
+      <button type="submit">Record settlement</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

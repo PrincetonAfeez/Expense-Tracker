@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="detail-header">
+  <div>
+    <h1>{{ expense.description }}</h1>
+    <p>{{ expense.context.name }} - {{ expense.status }} - {{ expense.date }}</p>
+  </div>
+  <strong>{{ expense.converted_amount }} {{ expense.context_base_currency }}</strong>
+</section>
+
+<section class="grid">
+  <div>
+    <h2>Money</h2>
+    <dl>
+      <dt>Original</dt><dd>{{ expense.original_amount }} {{ expense.original_currency }}</dd>
+      <dt>FX rate</dt><dd>{{ expense.fx_rate }}</dd>
+      <dt>Converted</dt><dd>{{ expense.converted_amount }} {{ expense.context_base_currency }}</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Splits</h2>
+    <div class="list">
+      {% for split in expense.splits.all %}
+        <div class="row"><span>{{ split.participant }}</span><small>{{ split.allocated_amount }} {{ expense.context_base_currency }}</small></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Actions</h2>
+  {% if can_edit_draft %}
+    <p><a class="button" href="{% url 'expense_edit' expense.id %}">Edit draft</a></p>
+  {% endif %}
+  {% if show_actions %}
+  <form method="post" class="form-panel">
+    {% csrf_token %}
+    {{ action_form.as_p }}
+    <button class="primary" type="submit">Apply</button>
+  </form>
+  <p class="muted">Available actions depend on status: drafts can be submitted or discarded; needs-info can be resubmitted or voided; submitted/approved can be voided by creator or admin.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="detail-header">
+  <div>
+    <h1>Approvals</h1>
+    <p>Submitted business expenses awaiting review.</p>
+  </div>
+</section>
+<div class="list">
+  {% for expense in expenses %}
+    <form class="row approval" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="expense_id" value="{{ expense.id }}">
+      <span>{{ expense.description }} by {{ expense.created_by }} - {{ expense.converted_amount }} {{ expense.context_base_currency }}</span>
+      <input name="reason" placeholder="Reason (required for reject / request info)">
+      <button name="action" value="approve">Approve</button>
+      <button name="action" value="needs_info">Request info</button>
+      <button name="action" value="reject">Reject</button>
+    </form>
+  {% empty %}
+    <p>No submitted expenses.</p>
+  {% endfor %}
+</div>
+{% endblock %}

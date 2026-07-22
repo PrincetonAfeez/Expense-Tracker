@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-panel">
+  <h1>Create your account</h1>
+  <p class="muted">Free personal ledger — invite friends to split, upgrade for business.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <p><label>Username <input name="username" required></label></p>
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Password <input type="password" name="password" required></label></p>
+    <button class="primary">Sign up</button>
+  </form>
+  <p class="muted">By signing up you agree to our
+    <a href="{% url 'terms' %}">Terms of Service</a> and
+    <a href="{% url 'privacy' %}">Privacy Policy</a>.</p>
+  <p><a href="{% url 'login' %}">Already have an account? Log in</a> · <a href="{% url 'sso_login' %}">SSO</a></p>
+</section>
+{% endblock %}

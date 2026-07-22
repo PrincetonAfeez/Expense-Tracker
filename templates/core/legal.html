@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="prose">
+  <h1>{{ title }}</h1>
+  {% if doc == "privacy" %}
+    <p><strong>Effective date:</strong> July 16, 2026</p>
+    <h2>Who we are</h2>
+    <p>Unified Expense Tracker ("the Service") is operated by your organization when self-hosted, or by the
+      service operator identified at signup. This policy describes how personal data is processed in the Service.</p>
+    <h2>Data we process</h2>
+    <ul>
+      <li><strong>Account data:</strong> username, email address, password hash (or SSO identity from your IdP).</li>
+      <li><strong>Financial data:</strong> expenses, splits, settlements, ledger entries, receipts, and approval history.</li>
+      <li><strong>Operational data:</strong> API tokens (hashed), audit logs, notification preferences, and support access logs.</li>
+    </ul>
+    <h2>Lawful basis &amp; purpose</h2>
+    <p>We process data to provide expense tracking, group splitting, business reimbursements, and related notifications
+      you request. Organization administrators configure business contexts; members join via invitation or SSO.</p>
+    <h2>Retention</h2>
+    <p>Ledger and audit-log entries are append-only records of record and retained per your organization's policy
+      (default archive after seven years via operational export — rows are not deleted at the database layer).
+      Soft-deleted receipts are purged after 30 days. GDPR erasure anonymizes account PII while preserving immutable ledger totals.</p>
+    <h2>Subprocessors</h2>
+    <p>When you enable external providers (payment gateway, email, OCR, object storage, error tracking, AI), those
+      vendors may process data as described in <code>docs/compliance/subprocessors.md</code>. The default deployment
+      uses local/simulated providers only.</p>
+    <h2>Your rights</h2>
+    <p>Authenticated users may export personal data via <code>POST /api/v1/me/export/</code> and request erasure via
+      <code>POST /api/v1/me/delete/</code>. Contact your organization administrator for access or correction requests.</p>
+    <h2>Security</h2>
+    <p>Passwords are hashed with PBKDF2. Production deployments require TLS, secure cookies, and CSRF protection.
+      See <code>docs/security/security-review.md</code> for the control checklist.</p>
+    <h2>Contact</h2>
+    <p>Publish a privacy contact address for your deployment before public launch (see <code>SECURITY.md</code>).</p>
+  {% else %}
+    <p><strong>Effective date:</strong> July 16, 2026</p>
+    <h2>Agreement</h2>
+    <p>By creating an account or using Unified Expense Tracker ("the Service"), you agree to these Terms of Service.</p>
+    <h2>Service description</h2>
+    <p>The Service provides personal, group, and business expense tracking, approval workflows, settlements, exports,
+      and optional integrations (payments, accounting, bank feeds) configured by your operator.</p>
+    <h2>Acceptable use</h2>
+    <ul>
+      <li>Provide accurate expense information you are authorized to submit.</li>
+      <li>Do not attempt to access other users' or organizations' data.</li>
+      <li>Do not abuse API rate limits, brute-force authentication, or upload malicious files.</li>
+      <li>Comply with applicable tax, employment, and financial regulations in your jurisdiction.</li>
+    </ul>
+    <h2>Accounts &amp; access</h2>
+    <p>You are responsible for safeguarding credentials and API tokens. Organization owners may suspend members,
+      revoke tokens, and delete organizations subject to audit and ledger retention rules.</p>
+    <h2>Payments</h2>
+    <p>Simulated payment features are for demonstration. Production money movement requires configuring a real payment
+      gateway; your operator is responsible for PCI and money-transmitter obligations with that provider.</p>
+    <h2>Availability</h2>
+    <p>Target service levels are described in <code>docs/slo.md</code>. The Service is provided without warranty;
+      your operator may define additional SLA commitments.</p>
+    <h2>Termination</h2>
+    <p>You may delete your account via the GDPR erasure endpoint. Organization administrators may tombstone organizations.
+      Immutable ledger and audit records may survive erasure where required for financial integrity.</p>
+    <h2>Changes</h2>
+    <p>Material changes to these terms will be communicated to account holders. Continued use after notice constitutes acceptance.</p>
+    <h2>Contact</h2>
+    <p>Publish a legal/support contact for your deployment before public launch.</p>
+  {% endif %}
+  <p><a href="{% url 'signup' %}">Back to sign up</a></p>
+</section>
+{% endblock %}

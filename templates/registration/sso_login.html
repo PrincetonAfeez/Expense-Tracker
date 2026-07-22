@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-panel">
+  <h1>Single sign-on</h1>
+  <p class="muted">Enter your work email; if your organization has SSO configured you'll be signed in.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <p><label>Work email <input type="email" name="email" required></label></p>
+    <p class="muted">For OIDC/SAML callbacks, include the verified identity token below.</p>
+    <p><label>ID token (optional) <input type="text" name="id_token" placeholder="OIDC id_token"></label></p>
+    <p><label>Verified email from IdP (optional) <input type="email" name="assertion_email" placeholder="Must match work email"></label></p>
+    <button class="primary">Continue with SSO</button>
+  </form>
+  <p><a href="{% url 'login' %}">Back to password login</a></p>
+</section>
+{% endblock %}

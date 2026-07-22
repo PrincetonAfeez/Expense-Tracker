@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-panel">
+  <h1>Settle up</h1>
+  {% if confirm %}
+    <p>Confirm your payment of <strong>{{ link.amount }} {{ link.currency }}</strong>. No account needed.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="primary" type="submit">Pay now</button>
+    </form>
+  {% elif ok %}
+    <p class="ok">Payment complete ✓ — {{ payment.amount }} {{ payment.currency }} settled (ref {{ payment.gateway_ref }}).</p>
+    <p><a href="{% url 'signup' %}">Create a free account to track your balances</a></p>
+  {% else %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+</section>
+{% endblock %}

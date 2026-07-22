@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Personal, group, and business expenses running on one ledger-backed core.</p>
+  </div>
+  <a class="button primary" href="{% url 'expense_create' %}">Add expense</a>
+</section>
+
+<section class="metrics">
+  {% for row in totals %}
+    <article>
+      <span>{{ row.context_name }} ({{ row.context__type }})</span>
+      <strong>{{ row.total|default:"0.00"|floatformat:2 }} {{ row.currency }}</strong>
+    </article>
+  {% empty %}
+    <article><span>No spending yet</span><strong>0.00</strong></article>
+  {% endfor %}
+</section>
+
+<section class="grid">
+  <div>
+    <h2>Contexts</h2>
+    <div class="list">
+      {% for context in contexts %}
+        <a class="row" href="{% if context.type == 'shared_group' %}{% url 'group_detail' context.id %}{% else %}#{% endif %}">
+          <span>{{ context.name }}</span>
+          <small>{{ context.get_type_display }} - {{ context.base_currency }}</small>
+        </a>
+      {% empty %}
+        <p>No contexts yet. Run <code>python manage.py seed_demo</code> to add sample data.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <h2>Recent expenses</h2>
+    <div class="list">
+      {% for expense in expenses %}
+        <a class="row" href="{% url 'expense_detail' expense.id %}">
+          <span>{{ expense.description }}</span>
+          <small>{{ expense.date }} - {{ expense.context.name }} - {{ expense.converted_amount }} {{ expense.context_base_currency }}</small>
+        </a>
+      {% empty %}
+        <p>No expenses yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

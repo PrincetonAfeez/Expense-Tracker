@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="form-panel">
+  <h1>New Expense</h1>
+  <form method="post" id="expense-create-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="split_method" id="split-method" value="equal">
+    <div id="split-participants"></div>
+    <div id="split-shares"></div>
+    <button class="primary">Create</button>
+  </form>
+
+  <h2>Split preview</h2>
+  <p class="muted">Adjust participants and shares below; values are included when you create the expense.</p>
+  <form hx-post="{% url 'split_preview' %}" hx-target="#split-preview" hx-trigger="change, submit" hx-swap="outerHTML"
+        hx-include="#expense-create-form">
+    {% csrf_token %}
+    <label>Split method
+      <select name="split_method" id="preview-split-method">
+        <option value="equal">Equal</option>
+        <option value="shares">Shares</option>
+      </select>
+    </label>
+    <label>Participants (hold Ctrl/Cmd to select multiple)
+      <select name="participants" id="preview-participants" multiple size="4"></select>
+    </label>
+    <label>Shares (comma-separated, one per selected participant)
+      <input type="text" name="shares" id="preview-shares" placeholder="1,1,1">
+    </label>
+    <button type="submit">Preview</button>
+  </form>
+  <div id="split-preview"></div>
+</section>
+{{ group_members|json_script:"group-members-data" }}
+<script src="{% static 'core/expense_form.js' %}"></script>
+{% endblock %}

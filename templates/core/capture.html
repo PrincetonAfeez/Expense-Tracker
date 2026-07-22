@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="form-panel">
+  <h1>Capture a receipt</h1>
+  <p class="muted">Snap a photo on your phone — we OCR it and draft an expense you just review.</p>
+  <form id="capture-form">
+    {% csrf_token %}
+    <p><label>Context
+      <select name="context">
+        {% for ctx in contexts %}<option value="{{ ctx.id }}">{{ ctx.name }}</option>{% endfor %}
+      </select></label></p>
+    <p><label>Receipt <input type="file" name="file" accept="image/*" capture="environment" required></label></p>
+    <button class="primary" type="submit">Upload &amp; draft</button>
+  </form>
+  <div id="capture-result"></div>
+  <script src="{% static 'core/capture.js' %}"></script>
+</section>
+{% endblock %}
