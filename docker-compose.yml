@@ -1,0 +1,88 @@
+x-app-env: &app-env
+  DEBUG: "False"
+  # Override with a real secret in any shared/production environment.
+  SECRET_KEY: "${SECRET_KEY:?Set SECRET_KEY in your environment or .env file}"
+  ALLOWED_HOSTS: "localhost,127.0.0.1,[::1]"
+  DATABASE_URL: "postgres://expense:expense@db:5432/expense_tracker"
+  # Local demo runs over plain HTTP, so do not force the HTTPS redirect here.
+  SECURE_SSL_REDIRECT: "False"
+  REDIS_URL: "redis://redis:6379/0"
+  # Production behind a reverse proxy — set in your .env or deployment secrets:
+  # CSRF_TRUSTED_ORIGINS: "https://app.example.com"
+  # TRUSTED_PROXY_IPS: "10.0.0.1"
+  # INBOUND_EMAIL_WEBHOOK_SECRET: "your-webhook-secret"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: expense_tracker
+      POSTGRES_USER: expense
+      POSTGRES_PASSWORD: expense
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expense -d expense_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    command: sh -c "python manage.py migrate && gunicorn expense_platform.wsgi:application --bind 0.0.0.0:8000"
+    environment:
+      <<: *app-env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - media_data:/app/media
+
+  worker:
+    build: .
+    # --forever drains the in-flight batch on SIGTERM before exiting, so a
+    # deploy/scale-down never kills a half-processed batch.
+    command: sh -c "python manage.py process_outbox --forever --limit 200 --sleep 5"
+    stop_grace_period: 30s
+    environment:
+      <<: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - media_data:/app/media
+
+  scheduler:
+    build: .
+    command: sh -c "while true; do python manage.py run_scheduler; sleep 300; done"
+    environment:
+      <<: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - media_data:/app/media
+
+volumes:
+  postgres_data:
+  media_data:
