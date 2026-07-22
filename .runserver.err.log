@@ -1,0 +1,33 @@
+Watching for file changes with StatReloader
+[02/Jul/2026 15:28:21] "GET /healthz/ HTTP/1.1" 200 16
+[02/Jul/2026 15:28:21,903] - Broken pipe from ('127.0.0.1', 54694)
+[02/Jul/2026 15:28:21] "GET /static/core/app.css HTTP/1.1" 200 2975
+[02/Jul/2026 15:28:21,964] - Broken pipe from ('127.0.0.1', 54695)
+[02/Jul/2026 15:28:35] "GET / HTTP/1.1" 200 2494
+[02/Jul/2026 15:28:35] "GET /static/core/app.css HTTP/1.1" 200 2975
+[02/Jul/2026 15:30:52] "GET / HTTP/1.1" 302 0
+[02/Jul/2026 15:30:52] "GET /login/?next=/ HTTP/1.1" 200 1334
+[02/Jul/2026 15:30:52] "GET /static/core/app.css HTTP/1.1" 200 2975
+Not Found: /favicon.ico
+[02/Jul/2026 15:30:52] "GET /favicon.ico HTTP/1.1" 404 4113
+[02/Jul/2026 15:31:04] "POST /login/?next=/ HTTP/1.1" 302 0
+[02/Jul/2026 15:31:04] "GET / HTTP/1.1" 200 2494
+[03/Jul/2026 16:09:35] "GET / HTTP/1.1" 302 0
+[03/Jul/2026 16:09:35] "GET /login/?next=/ HTTP/1.1" 200 1334
+[03/Jul/2026 16:09:35] "GET /healthz HTTP/1.1" 301 0
+[03/Jul/2026 16:09:35] "GET /healthz/ HTTP/1.1" 200 16
+[03/Jul/2026 16:09:35,337] - Broken pipe from ('127.0.0.1', 56295)
+[03/Jul/2026 16:09:35,362] - Broken pipe from ('127.0.0.1', 56297)
+Not Found: /recommendations/discovery/
+[03/Jul/2026 16:09:35] "GET /recommendations/discovery/ HTTP/1.1" 404 4158
+[03/Jul/2026 16:09:35,475] - Broken pipe from ('127.0.0.1', 56298)
+C:\Users\princ\AppData\Roaming\Python\Python314\site-packages\django\apps\registry.py changed, reloading.
+Traceback (most recent call last):
+  File "C:\Users\princ\Python\Expense Tracker\manage.py", line 15, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\princ\Python\Expense Tracker\manage.py", line 9, in main
+    from django.core.management import execute_from_command_line
+  File "C:\Users\princ\AppData\Roaming\Python\Python314\site-packages\django\__init__.py", line 1, in <module>
+    from django.utils.version import get_version
+ModuleNotFoundError: No module named 'django.utils'
