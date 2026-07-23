@@ -1,4 +1,4 @@
-"""Tests for deeper/extended platform features."""
+"""Tests for deeper/extended platform features"""
 
 from __future__ import annotations
 
