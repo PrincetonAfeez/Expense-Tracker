@@ -1,4 +1,4 @@
-"""Tests for remaining audit gap coverage."""
+"""Tests for remaining audit gap coverage"""
 
 from __future__ import annotations
 
