@@ -1,4 +1,4 @@
-"""Tests for settlements and billing APIs."""
+"""Tests for settlements and billing APIs"""
 
 from __future__ import annotations
 
