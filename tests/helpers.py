@@ -1,5 +1,5 @@
 """Shared helpers and factories for tests."""
-
+ 
 from __future__ import annotations
 
 from decimal import Decimal
