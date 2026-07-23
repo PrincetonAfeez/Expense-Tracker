@@ -1,5 +1,5 @@
 """Tests for API config, middleware, and authentication."""
-
+ 
 from __future__ import annotations
 
 import json
