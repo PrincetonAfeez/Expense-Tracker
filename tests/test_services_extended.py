@@ -1,4 +1,4 @@
-"""Extended coverage for service-layer modules."""
+"""Extended coverage for service-layer modules"""
 
 from __future__ import annotations
 
