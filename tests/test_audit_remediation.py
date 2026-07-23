@@ -1,4 +1,4 @@
-"""Tests for audit remediation changes."""
+"""Tests for audit remediation changes"""
 
 from __future__ import annotations
 
