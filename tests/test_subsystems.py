@@ -1,4 +1,4 @@
-"""Tests for platform subsystems and integrations."""
+"""Tests for platform subsystems and integrations"""
 
 from __future__ import annotations
 
