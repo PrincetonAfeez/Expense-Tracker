@@ -1,4 +1,4 @@
-"""Extra integration tests for API endpoints."""
+"""Extra integration tests for API endpoints"""
 
 from __future__ import annotations
 
