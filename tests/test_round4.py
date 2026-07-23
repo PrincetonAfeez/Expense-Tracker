@@ -1,4 +1,4 @@
-"""Tests from round-four remediation."""
+"""Tests from round-four remediation"""
 
 from __future__ import annotations
 
