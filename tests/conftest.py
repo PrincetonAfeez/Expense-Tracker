@@ -1,5 +1,5 @@
 """Pytest fixtures and shared test configuration."""
-
+ 
 import os
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "expense_platform.settings")
