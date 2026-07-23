@@ -1,4 +1,4 @@
-"""Tests for product-led growth features."""
+"""Tests for product-led growth features"""
 
 from __future__ import annotations
 
