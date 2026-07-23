@@ -1,4 +1,4 @@
-"""Concurrency and race-condition tests."""
+"""Concurrency and race-condition tests"""
 
 from __future__ import annotations
 
