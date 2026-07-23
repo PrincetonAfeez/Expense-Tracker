@@ -1,4 +1,4 @@
-"""Tests for reports, selectors, and views."""
+"""Tests for reports, selectors, and views"""
 
 from __future__ import annotations
 
