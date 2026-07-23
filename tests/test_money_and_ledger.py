@@ -1,4 +1,4 @@
-"""Tests for money helpers and ledger posting."""
+"""Tests for money helpers and ledger posting"""
 
 from decimal import Decimal
 
