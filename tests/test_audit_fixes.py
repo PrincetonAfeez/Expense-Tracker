@@ -1,4 +1,4 @@
-"""Tests covering audit-driven bug fixes."""
+"""Tests covering audit-driven bug fixes"""
 
 from __future__ import annotations
 
