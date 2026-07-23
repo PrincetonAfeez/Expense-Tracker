@@ -1,4 +1,4 @@
-"""Feature-level end-to-end style tests."""
+"""Feature-level end-to-end style tests"""
 
 from __future__ import annotations
 
