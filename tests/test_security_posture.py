@@ -1,4 +1,4 @@
-"""Security posture and hardening tests."""
+"""Security posture and hardening tests"""
 
 from __future__ import annotations
 
