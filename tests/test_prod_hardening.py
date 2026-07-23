@@ -1,4 +1,4 @@
-"""Tests for production hardening changes."""
+"""Tests for production hardening changes"""
 
 from __future__ import annotations
 
