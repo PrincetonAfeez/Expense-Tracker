@@ -1,4 +1,4 @@
-"""Production readiness and config tests."""
+"""Production readiness and config tests"""
 
 from __future__ import annotations
 
