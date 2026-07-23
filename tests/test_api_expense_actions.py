@@ -1,5 +1,5 @@
 """Tests for expense-related API actions."""
-
+ 
 from __future__ import annotations
 
 from decimal import Decimal
