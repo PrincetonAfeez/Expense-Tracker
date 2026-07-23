@@ -1,4 +1,4 @@
-"""Regression tests for assorted bug fixes."""
+"""Regression tests for assorted bug fixes"""
 
 from __future__ import annotations
 
