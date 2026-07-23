@@ -1,4 +1,4 @@
-"""Unit tests for core application modules."""
+"""Unit tests for core application modules"""
 
 from __future__ import annotations
 
